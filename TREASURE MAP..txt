@@ -1,0 +1,101 @@
+#include<iostream>
+using namespace std;
+int main(){
+	int dimension,row,col,choice;
+    do{
+    	cout<<"\nEnter map size (5-9) inclusive:";
+        cin>> dimension;
+        if(dimension<5||dimension>9){
+        	cout<<"\n!ERROR Invalid map size(must be in between 5 and 9):\n";
+		}
+	}while(dimension<5||dimension>9);
+	do{
+		cout<<"\nEnter Treasure map row (1-"<<dimension<<"):";
+		cin>> row;
+		cout<<"\nEnter Treasure map column ( 1-"<<dimension<<"):";
+		cin>> col;
+		if(row>dimension||row<1){
+			cout<<"\nERROR\n";
+		}
+		else if(col>dimension||col<1){
+			cout<<"\nERROR\n";
+		}
+	}while(row>dimension||row<1||col>dimension||col<1);
+	while(choice != 4){
+		cout<<"\nTreasure map\n";
+		for(int n=1;n<=dimension;n++){
+			cout<<n<<" ";
+		}
+		cout<<endl;
+		for(int m=1;m<=dimension;m++){
+			cout<<m<<" ";
+			if(m<10){
+				cout<<" ";
+			}
+		 for(int n=1;n<=dimension;n++){
+		 	if(m==row&&n==col){
+		 		cout<<"X";
+			 }
+			 else{
+			 	cout<<"-";
+			 }
+		 }
+		 cout<<endl;
+		}
+		cout << "1) Update treasure coordinates\n";
+        cout << "2) Shift X left or right\n";
+        cout << "3) Shift X up or down\n";
+        cout << "4) Exit Program\n";
+        cout << "Enter choice: ";
+        cin >> choice;
+        
+        switch(choice){
+        
+        case 1:
+      do{
+		cout<<"\nEnter Treasure map row (1-"<<dimension<<"):";
+		cin>> row;
+		cout<<"\nEnter Treasure map column ( 1-"<<dimension<<"):";
+		cin>> col;
+		if(row>dimension||row<1){
+			cout<<"\nERROR\n";
+		}
+		else if(col>dimension||col<1){
+			cout<<"\nERROR\n";
+		}
+	}while(row>dimension||row<1||col>dimension||col<1);
+	break;
+	case 2:{
+		int horizontal;
+		cout<<"\nfor horizontal movement (+=left and -=right):";
+		cin>> horizontal;
+		if(col-horizontal<1||col-horizontal>dimension){
+		cout << "\nError: X cannot move outside map!\n";
+		}
+		else{
+			col-=horizontal;
+		}
+		break;
+	}
+	case 3:{
+		int vertical;
+		cout<<"\nfor vertical movement (+=down and -=up):";
+		cin>> vertical;
+		if(row+vertical<1||row+vertical>dimension){
+		cout << "\nError: X cannot move outside map!\n";
+		}
+		else {
+			row+=vertical;
+		}
+		break;
+	}
+	case 4:{
+		cout<<"\nexiting program";
+		return 0;
+	}
+	default :
+		cout<<"\nInvalid option Try Again";
+	}
+}
+}
+
